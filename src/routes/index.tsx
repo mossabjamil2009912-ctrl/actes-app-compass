@@ -15,11 +15,11 @@ export const Route = createFileRoute("/")({
 });
 
 const apps = [
-  { icon: "🤝", name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app", desc: "ربط العملاء بالمهندسين، تسجيل المهندسين واعتمادهم، واستقبال الطلبات وعروض الأسعار." },
-  { icon: "📄", name: "أدوات مكتب أكتس", en: "ACTES Office Tools", url: "https://spark-paper-docs.lovable.app", desc: "تعديل ودمج وترجمة ملفات PDF وExcel، وضغط الملفات والصور والفيديو." },
-  { icon: "☀️", name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app", desc: "المنتجات والحلول، الدراسات الهندسية، المخططات الكهربائية، الجدوى الاقتصادية والتقارير." },
-  { icon: "📚", name: "الكتالوجات ودليل المنتجات", en: "ACTES Product Catalog", url: "https://catalog-project-compass.lovable.app", desc: "كتالوجات ومواصفات المنتجات مع مساعد ذكي بالصوت والنص." },
-  { icon: "💬", name: "إدارة محادثات العملاء", en: "ACTES Customer Desk", url: "https://conversation-compass-customer-trails.lovable.app", desc: "محادثات البوت وواتساب، الطلبات والدعم، عروض الأسعار، الأصناف وحساب المنظومات." },
+  { icon: "🤝", name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app", img: "/app-sunwise-engineer-networku.webp", desc: "ربط العملاء بالمهندسين، تسجيل المهندسين واعتمادهم، واستقبال الطلبات وعروض الأسعار." },
+  { icon: "📄", name: "أدوات مكتب أكتس", en: "ACTES Office Tools", url: "https://spark-paper-docs.lovable.app", img: "/app-spark-paper-docs.webp", desc: "تعديل ودمج وترجمة ملفات PDF وExcel، وضغط الملفات والصور والفيديو." },
+  { icon: "☀️", name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app", img: "/app-swift-app-downloads-hub.webp", desc: "المنتجات والحلول، الدراسات الهندسية، المخططات الكهربائية، الجدوى الاقتصادية والتقارير." },
+  { icon: "📚", name: "الكتالوجات ودليل المنتجات", en: "ACTES Product Catalog", url: "https://catalog-project-compass.lovable.app", img: "/app-catalog-project-compass.webp", desc: "كتالوجات ومواصفات المنتجات مع مساعد ذكي بالصوت والنص." },
+  { icon: "💬", name: "إدارة محادثات العملاء", en: "ACTES Customer Desk", url: "https://conversation-compass-customer-trails.lovable.app", img: "/app-conversation-compass-customer-trails.webp", desc: "محادثات البوت وواتساب، الطلبات والدعم، عروض الأسعار، الأصناف وحساب المنظومات." },
 ];
 
 function Index() {
@@ -34,12 +34,15 @@ function Index() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {apps.map((a) => (
             <li key={a.url}>
-              <a href={a.url} className="flex h-full gap-4 rounded-2xl border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-3xl">{a.icon}</span>
-                <span className="min-w-0">
-                  <span className="block font-bold text-card-foreground">{a.name}</span>
-                  <span className="block text-xs font-medium text-primary" dir="ltr">{a.en}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{a.desc}</span>
+              <a href={a.url} className="block h-full overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+                <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={640} height={360} loading="lazy" className="aspect-video w-full border-b bg-muted object-cover object-top" />
+                <span className="flex gap-3 p-4">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-xl">{a.icon}</span>
+                  <span className="min-w-0">
+                    <span className="block font-bold text-card-foreground">{a.name}</span>
+                    <span className="block text-xs font-medium text-primary" dir="ltr">{a.en}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{a.desc}</span>
+                  </span>
                 </span>
               </a>
             </li>
