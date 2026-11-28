@@ -1,4 +1,6 @@
 # Tasks
+- [x] Reorder the launcher: conversations and catalog first, engineer portal last.
+- [x] Verify the new order in both views on mobile and desktop.
 - [x] Remove the search box and the category filter strip so the app list shows directly.
 - [x] Verify no search or filter controls remain and both views still list all five apps on mobile and desktop.
 - [x] Remove cloud labels and compact both app layouts and launch buttons.
