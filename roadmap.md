@@ -1,4 +1,6 @@
 # Tasks
+- [x] Replace the gray launcher background with an elegant multicolor gradient.
+- [x] Verify the background and unchanged launcher on mobile and desktop.
 - [x] Replace catalog icon with real booklet covers for Solis, the 313 cabinet, and the 720W panel.
 - [x] Verify the updated icon and launch destination on mobile and desktop.
 - [x] Reorder the launcher: conversations and catalog first, engineer portal last.

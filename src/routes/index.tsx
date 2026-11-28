@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
+    <main dir="rtl" className="launcher-background min-h-screen px-3 py-6">
       <div className="mx-auto max-w-xl">
         <header className="mb-5 text-center">
           <img src={logoAsset.url} alt="أكتس لأنظمة الطاقة وحلولها — ACTES" width={507} height={221} className="mx-auto mb-3 h-auto w-52 max-w-full" fetchPriority="high" />

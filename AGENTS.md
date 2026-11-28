@@ -36,3 +36,4 @@ use the editor.
 - Store dedicated app icon asset URLs in the shared launcher entries; the grid shows that artwork directly.
 - App entries use separate semantic articles and launch links, not nested interactive wrappers, so launch actions stay separate from preview content.
 - Each app entry exposes a separate launch-variant Button link within its article so opening an app is visible without making the article interactive.
+- Define the launcher's multicolor background through theme-aware CSS tokens so its contrast remains consistent in both themes.

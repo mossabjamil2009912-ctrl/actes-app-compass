@@ -75,6 +75,10 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(0.985 0 0);
+  --launcher-rose: oklch(0.94 0.04 15);
+  --launcher-sky: oklch(0.95 0.035 235);
+  --launcher-mint: oklch(0.94 0.045 165);
+  --launcher-backdrop: linear-gradient(135deg, var(--launcher-rose) 0%, var(--launcher-sky) 48%, var(--launcher-mint) 100%);
   --foreground: oklch(0.23 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.23 0 0);
@@ -116,6 +120,9 @@
 .dark {
   color-scheme: dark;
   --background: oklch(0.18 0 0);
+  --launcher-rose: oklch(0.24 0.045 15);
+  --launcher-sky: oklch(0.22 0.035 235);
+  --launcher-mint: oklch(0.25 0.045 165);
   --foreground: oklch(0.97 0 0);
   --card: oklch(0.23 0 0);
   --card-foreground: oklch(0.97 0 0);
@@ -163,6 +170,10 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+.launcher-background {
+  background: var(--launcher-backdrop);
 }
 
 .launcher-icon {
