@@ -36,3 +36,4 @@ use the editor.
 - Store dedicated app icon asset URLs in the shared launcher entries; the grid shows that artwork directly.
 - App entries use separate semantic articles and launch links, not nested interactive wrappers, so launch actions stay separate from preview content.
 - Each app entry exposes a separate launch-variant Button link within its article so opening an app is visible without making the article interactive.
+- Installability is manifest-only (public/manifest.webmanifest, icons via asset pointers); no app-shell service worker, so previews never serve stale caches.
