@@ -34,8 +34,12 @@ function Index() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {apps.map((a) => (
             <li key={a.url}>
-              <a href={a.url} className="block h-full overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={640} height={360} loading="lazy" className="aspect-video w-full border-b bg-muted object-cover object-top" />
+              <a href={a.url} className="group block h-full overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+                <span className="block bg-linear-to-br from-accent via-background to-primary/25 p-3">
+                  <span className="block overflow-hidden rounded-xl shadow-md ring-1 ring-black/5">
+                    <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className="aspect-[16/10] w-full bg-muted object-cover transition duration-300 group-hover:scale-105" />
+                  </span>
+                </span>
                 <span className="flex gap-3 p-4">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-xl">{a.icon}</span>
                   <span className="min-w-0">
