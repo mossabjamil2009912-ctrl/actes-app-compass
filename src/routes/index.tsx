@@ -4,6 +4,7 @@ import { LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apps, categories, filterApps, type Category } from "@/lib/launcher-apps";
+import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,7 +37,7 @@ function Index() {
     <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
       <div className="mx-auto max-w-xl">
         <header className="mb-5 text-center">
-          <div className="mx-auto mb-2 grid h-12 w-12 place-items-center rounded-xl bg-primary text-2xl shadow-lg">☀️</div>
+          <img src={logoAsset.url} alt="أكتس لأنظمة الطاقة وحلولها — ACTES" width={507} height={221} className="mx-auto mb-3 h-auto w-52 max-w-full" fetchPriority="high" />
           <h1 className="text-2xl font-bold text-foreground">تطبيقات أكتس</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">ACTES Apps — كل أدواتك في مكان واحد</p>
         </header>
@@ -47,16 +48,16 @@ function Index() {
             {query && <Button variant="ghost" size="icon" aria-label="مسح البحث" title="مسح البحث" onClick={() => setQuery("")} className="absolute left-1 top-1/2 size-9 -translate-y-1/2"><X aria-hidden="true" /></Button>}
           </div>
           <div role="group" aria-label="تصنيف التطبيقات" className="flex flex-wrap gap-1.5">
-            {categories.map((item) => <Button key={item.id} size="sm" variant={category === item.id ? "secondary" : "ghost"} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className="h-9 px-2.5 text-xs">{item.name}</Button>)}
+            {categories.map((item) => <Button key={item.id} size="sm" variant={category === item.id ? "default" : "ghost"} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className="h-9 px-2.5 text-xs">{item.name}</Button>)}
           </div>
         </div>
         <div className="mb-6 flex items-center justify-between border-b pb-3">
           <span role="status" aria-live="polite" className="text-xs text-muted-foreground">{hasFilters ? `${visibleApps.length} من ${apps.length} تطبيقات` : `${apps.length} تطبيقات`}</span>
           <div className="flex gap-1" role="group" aria-label="طريقة العرض">
-            <Button size="sm" variant={isGrid ? "secondary" : "ghost"} aria-pressed={isGrid} onClick={() => setView("grid")}>
+            <Button size="sm" variant={isGrid ? "default" : "ghost"} aria-pressed={isGrid} onClick={() => setView("grid")}>
               <LayoutGrid aria-hidden="true" /> الأيقونات
             </Button>
-            <Button size="sm" variant={!isGrid ? "secondary" : "ghost"} aria-pressed={!isGrid} onClick={() => setView("cards")}>
+            <Button size="sm" variant={!isGrid ? "default" : "ghost"} aria-pressed={!isGrid} onClick={() => setView("cards")}>
               <PanelsTopLeft aria-hidden="true" /> البطاقات
             </Button>
           </div>

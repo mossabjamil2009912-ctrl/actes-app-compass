@@ -5,3 +5,5 @@
 - [x] Add instant search by Arabic/English name and app function.
 - [x] Add category filters shared by both display modes.
 - [x] Verify search, filters, reset, and app links on mobile and desktop.
+- [x] Apply the official uploaded logo, red/gray theme, and matching favicon.
+- [x] Verify branded display and existing launcher controls on mobile and desktop.
