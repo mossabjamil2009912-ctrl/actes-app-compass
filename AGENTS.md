@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep launcher display mode in local React state, defaulting to the image grid; both modes share the same app entries so links and descriptions stay consistent.

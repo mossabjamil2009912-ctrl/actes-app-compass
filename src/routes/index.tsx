@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { LayoutGrid, PanelsTopLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +26,9 @@ const apps = [
 ];
 
 function Index() {
+  const [view, setView] = useState<"grid" | "cards">("grid");
+  const isGrid = view === "grid";
+
   return (
     <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
       <div className="mx-auto max-w-xl">
@@ -31,22 +37,37 @@ function Index() {
           <h1 className="text-2xl font-bold text-foreground">تطبيقات أكتس</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">ACTES Apps — كل أدواتك في مكان واحد</p>
         </header>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <div className="mb-6 flex items-center justify-between border-b pb-3">
+          <span className="text-xs text-muted-foreground">{apps.length} تطبيقات</span>
+          <div className="flex gap-1" role="group" aria-label="طريقة العرض">
+            <Button size="sm" variant={isGrid ? "secondary" : "ghost"} aria-pressed={isGrid} onClick={() => setView("grid")}>
+              <LayoutGrid aria-hidden="true" /> الأيقونات
+            </Button>
+            <Button size="sm" variant={!isGrid ? "secondary" : "ghost"} aria-pressed={!isGrid} onClick={() => setView("cards")}>
+              <PanelsTopLeft aria-hidden="true" /> البطاقات
+            </Button>
+          </div>
+        </div>
+        <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
           {apps.map((a) => (
             <li key={a.url}>
-              <a href={a.url} className="group block h-full overflow-hidden rounded-xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                <span className="block overflow-hidden border-b bg-muted">
-                  <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.06]" />
+              <Button asChild variant="ghost" className={isGrid
+                ? "group flex h-full w-full flex-col justify-start gap-0 whitespace-normal rounded-lg p-0 text-center hover:bg-transparent motion-safe:transition-transform motion-safe:active:scale-95"
+                : "group block h-full w-full overflow-hidden whitespace-normal rounded-xl border bg-card p-0 text-start font-normal shadow-sm hover:bg-card hover:border-primary motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"}>
+              <a href={a.url} aria-label={a.name}>
+                <span className={isGrid ? "block aspect-square w-full max-w-36 overflow-hidden rounded-xl border bg-card shadow-sm sm:max-w-40" : "block overflow-hidden border-b bg-muted"}>
+                  <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className={isGrid ? "h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" : "aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.06]"} />
                 </span>
-                <span className="flex items-start gap-2 px-3 py-2">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-accent text-sm">{a.icon}</span>
+                <span className={isGrid ? "mt-2.5 block w-full" : "flex items-start gap-2 px-3 py-2"}>
+                  {!isGrid && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-accent text-sm">{a.icon}</span>}
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-card-foreground">{a.name}</span>
-                    <span className="block truncate text-[11px] font-medium text-primary" dir="ltr">{a.en}</span>
-                    <span className="mt-0.5 block text-xs leading-snug text-muted-foreground line-clamp-2">{a.desc}</span>
+                    <span className={isGrid ? "block min-h-10 text-sm leading-5 font-bold text-foreground" : "block text-sm font-bold text-card-foreground"}>{a.name}</span>
+                    <span className="mt-0.5 block text-[11px] leading-4 font-medium text-muted-foreground" dir="ltr">{a.en}</span>
+                    {!isGrid && <span className="mt-0.5 block text-xs leading-snug text-muted-foreground line-clamp-2">{a.desc}</span>}
                   </span>
                 </span>
               </a>
+              </Button>
             </li>
           ))}
         </ul>
