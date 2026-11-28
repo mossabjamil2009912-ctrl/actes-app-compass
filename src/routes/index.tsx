@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { apps } from "@/lib/launcher-apps";
+import { apps, getAppId } from "@/lib/launcher-apps";
 import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -36,16 +36,16 @@ function Index() {
               <article className="launcher-app flex h-full flex-col text-center">
                 <div className="flex flex-1 flex-col items-center p-2 lg:p-4">
                   <Button asChild variant="ghost" className="group h-auto w-full whitespace-normal p-0 hover:bg-transparent">
-                    <a href={a.url} aria-label={a.name}>
+                    <Link to="/app/$appId" params={{ appId: getAppId(a) }} aria-label={a.name}>
                       <span className="launcher-icon block aspect-square w-full max-w-24 bg-card sm:max-w-28 lg:max-w-32">
                         <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="h-full w-full object-cover" />
                       </span>
-                    </a>
+                    </Link>
                   </Button>
                   <h2 className="mt-2 min-h-10 w-full text-sm leading-5 lg:mt-3 lg:text-base lg:leading-6 font-bold text-foreground">{a.name}</h2>
                   <p className="mt-0.5 mb-2 min-h-8 w-full break-words text-[10px] lg:text-xs leading-4 text-muted-foreground" dir="ltr">{a.en}</p>
                   <Button asChild variant="launch" size="sm" className="mt-auto h-8 w-auto min-w-0 gap-1 px-3 text-xs [&_svg]:size-3.5">
-                    <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></a>
+                    <Link to="/app/$appId" params={{ appId: getAppId(a) }} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></Link>
                   </Button>
                 </div>
               </article>

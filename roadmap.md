@@ -1,4 +1,6 @@
 # Tasks
+- [x] Add an embedded app viewer with a persistent back button without repackaging Windows.
+- [x] Verify all five embedded destinations and return to the launcher on laptop and mobile; Windows runtime itself was not exercised.
 - [x] Add offline support for the published app with a guarded service worker, keeping previews free of it.
 - [x] Verify the worker registers on a built site, serves the launcher offline, and never registers in preview.
 - [x] Restore the plain app background and remove the multicolor gradient.

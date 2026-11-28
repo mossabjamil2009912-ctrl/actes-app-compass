@@ -11,3 +11,11 @@ export const apps = [
   { iconImg: portalIcon.url, name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app" },
   { iconImg: connectIcon.url, name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app" },
 ];
+
+export function getAppId(app: (typeof apps)[number]) {
+  return new URL(app.url).hostname.split(".")[0] ?? "";
+}
+
+export function getAppById(id: string) {
+  return apps.find((app) => getAppId(app) === id);
+}
