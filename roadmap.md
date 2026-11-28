@@ -1,4 +1,5 @@
 # Tasks
+- [x] Restore the plain app background and remove the multicolor gradient.
 - [x] Improve only the catalog icon background with elegant multiple colors, preserving the real catalog covers and logo.
 - [x] Keep the approved multicolor page background and verify the updated icon on mobile and desktop.
 - [x] Replace catalog icon with real booklet covers for Solis, the 313 cabinet, and the 720W panel.
