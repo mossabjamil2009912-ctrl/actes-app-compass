@@ -29,11 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep launcher display mode in local React state, defaulting to the image grid; both modes share the same app entries so links and descriptions stay consistent.
-- Keep app entries and category labels in one browser-safe launcher module; both views read the same entries so search-free listings and destinations stay consistent.
+- Show the launcher as a single icon grid only: no view switch, no cards layout, and no "icons"/"cards" labels.
+- Keep app entries in one browser-safe launcher module so the listing and destinations stay consistent.
 - Do not add search boxes or category filter strips to the launcher; the user asked for the full app list shown directly.
 - Serve the launcher wordmark through an asset pointer and derive the local favicon from the same source so branding stays consistent without storing full-size binaries in the repository.
-- Keep screenshot focus metadata with each launcher entry and apply it only in icon mode; full cards retain the uncropped preview so both views serve their distinct purposes.
-- Store dedicated app icon asset URLs alongside screenshot URLs in the shared launcher entries; grid mode uses the artwork without screenshot zoom, while cards preserve real homepage previews.
-- Detailed app cards use separate semantic articles and launch links, not nested interactive wrappers so launch actions remain separate from preview content.
-- Both launcher views expose a separate launch-variant Button link within an app article so opening an app is visible without making the article interactive.
+- Store dedicated app icon asset URLs in the shared launcher entries; the grid shows that artwork directly.
+- App entries use separate semantic articles and launch links, not nested interactive wrappers, so launch actions stay separate from preview content.
+- Each app entry exposes a separate launch-variant Button link within its article so opening an app is visible without making the article interactive.

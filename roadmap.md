@@ -26,3 +26,5 @@
 - [x] Verify search, filters, reset, and app links on mobile and desktop.
 - [x] Apply the official uploaded logo, red/gray theme, and matching favicon.
 - [x] Verify branded display and existing launcher controls on mobile and desktop.
+- [x] Remove the cards layout and the "icons"/"cards" toggle labels; keep the icon grid only.
+- [x] Verify no toggle or cards markup remains and all five apps still launch on mobile and desktop.
