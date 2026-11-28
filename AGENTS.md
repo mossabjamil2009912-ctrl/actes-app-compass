@@ -40,3 +40,4 @@ use the editor.
 - The Windows (Electron) wrapper lives in electron/, loads the published URL, and injects a floating back button on external app pages; why: apps open in the same window and need a way back to the launcher.
 - Launcher links open the shared-entry destination inside `/app/$appId` with a persistent parent-page toolbar; why: returning to the launcher must not depend on injecting controls into external pages or repackaging Electron.
 - Apps flagged `portrait` in launcher-apps open in a user-resizable portrait frame whose size persists in localStorage per app; why: portal is phone-shaped and users want their chosen size kept.
+- Serve Android Digital Asset Links as static JSON at public/.well-known/assetlinks.json; why: Android must verify the published origin without authentication or a page redirect.
