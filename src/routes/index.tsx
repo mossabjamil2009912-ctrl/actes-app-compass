@@ -70,7 +70,7 @@ function Index() {
                 : "group block h-full w-full overflow-hidden whitespace-normal rounded-xl border bg-card p-0 text-start font-normal shadow-sm hover:bg-card hover:border-primary motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"}>
               <a href={a.url} aria-label={a.name}>
                 <span className={isGrid ? "launcher-icon block aspect-square w-full max-w-36 bg-card sm:max-w-40" : "block overflow-hidden border-b bg-muted"}>
-                  <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className={isGrid ? `launcher-icon-image ${a.iconFocus} h-full w-full object-cover` : "aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.06]"} />
+                  <img src={isGrid ? a.iconImg : a.img} alt={isGrid ? `أيقونة ${a.name}` : `الصفحة الرئيسية لـ ${a.name}`} width={isGrid ? 512 : 960} height={isGrid ? 512 : 600} loading="lazy" className={isGrid ? "h-full w-full object-cover" : "aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.06]"} />
                 </span>
                 <span className={isGrid ? "mt-2.5 block w-full" : "flex items-start gap-2 px-3 py-2"}>
                   {!isGrid && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-accent text-sm">{a.icon}</span>}

@@ -33,3 +33,4 @@ use the editor.
 - Keep app entries, categories, and search normalization in one browser-safe launcher module; both views use its filtered results so search and destinations remain consistent.
 - Serve the launcher wordmark through an asset pointer and derive the local favicon from the same source so branding stays consistent without storing full-size binaries in the repository.
 - Keep screenshot focus metadata with each launcher entry and apply it only in icon mode; full cards retain the uncropped preview so both views serve their distinct purposes.
+- Store dedicated app icon asset URLs alongside screenshot URLs in the shared launcher entries; grid mode uses the artwork without screenshot zoom, while cards preserve real homepage previews.

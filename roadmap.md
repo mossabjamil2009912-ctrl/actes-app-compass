@@ -1,4 +1,7 @@
 # Tasks
+- [x] Create five coordinated app icons inspired by each app interface.
+- [x] Use the new icons in grid mode while preserving screenshots in cards.
+- [x] Verify icons and existing controls on mobile and desktop.
 - [x] Focus each app screenshot on its logo or main interface without enlarging the icons.
 - [x] Add rounded phone-style icon edges, layered depth, and subtle press/hover feedback.
 - [x] Verify icons, view switching, and app destinations on mobile and desktop.
