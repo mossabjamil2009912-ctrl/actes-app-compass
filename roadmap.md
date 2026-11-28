@@ -35,3 +35,5 @@
 - [x] Verify branded display and existing launcher controls on mobile and desktop.
 - [x] Remove the cards layout and the "icons"/"cards" toggle labels; keep the icon grid only.
 - [x] Verify no toggle or cards markup remains and all five apps still launch on mobile and desktop.
+- [x] Fit the launcher layout to laptop screens (wider grid, larger icons).
+- [x] Add a small back button in the Windows app to return to the launcher from any opened app.
