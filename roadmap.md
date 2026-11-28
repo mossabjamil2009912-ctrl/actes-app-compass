@@ -1,4 +1,6 @@
 # Tasks
+- [x] Style detailed cards as an app store with official icons, categories, cloud labels, screenshots, descriptions, and launch buttons.
+- [x] Verify card launches, shared search, and unchanged default icon view on mobile and desktop.
 - [x] Match all five icons to their interfaces and include the official ACTES logo.
 - [x] Add a small WhatsApp logo to the customer conversations icon.
 - [x] Verify updated icons and unchanged launcher controls on mobile and desktop.

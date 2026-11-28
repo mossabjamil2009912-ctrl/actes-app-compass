@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
+import { ArrowUpRight, Cloud, LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apps, categories, filterApps, type Category } from "@/lib/launcher-apps";
@@ -35,7 +35,7 @@ function Index() {
 
   return (
     <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
-      <div className="mx-auto max-w-xl">
+      <div className={isGrid ? "mx-auto max-w-xl" : "mx-auto max-w-3xl"}>
         <header className="mb-5 text-center">
           <img src={logoAsset.url} alt="أكتس لأنظمة الطاقة وحلولها — ACTES" width={507} height={221} className="mx-auto mb-3 h-auto w-52 max-w-full" fetchPriority="high" />
           <h1 className="text-2xl font-bold text-foreground">تطبيقات أكتس</h1>
@@ -65,23 +65,40 @@ function Index() {
         <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
           {visibleApps.map((a) => (
             <li key={a.url}>
-              <Button asChild variant="ghost" className={isGrid
-                ? "group flex h-full w-full flex-col justify-start gap-0 whitespace-normal rounded-lg p-0 text-center hover:bg-transparent motion-safe:transition-transform motion-safe:active:scale-95"
-                : "group block h-full w-full overflow-hidden whitespace-normal rounded-xl border bg-card p-0 text-start font-normal shadow-sm hover:bg-card hover:border-primary motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"}>
+              {isGrid ? <Button asChild variant="ghost" className="group flex h-full w-full flex-col justify-start gap-0 whitespace-normal rounded-lg p-0 text-center hover:bg-transparent motion-safe:transition-transform motion-safe:active:scale-95">
               <a href={a.url} aria-label={a.name}>
-                <span className={isGrid ? "launcher-icon block aspect-square w-full max-w-36 bg-card sm:max-w-40" : "block overflow-hidden border-b bg-muted"}>
-                  <img src={isGrid ? a.iconImg : a.img} alt={isGrid ? `أيقونة ${a.name}` : `الصفحة الرئيسية لـ ${a.name}`} width={isGrid ? 512 : 960} height={isGrid ? 512 : 600} loading="lazy" className={isGrid ? "h-full w-full object-cover" : "aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.06]"} />
+                <span className="launcher-icon block aspect-square w-full max-w-36 bg-card sm:max-w-40">
+                  <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="h-full w-full object-cover" />
                 </span>
-                <span className={isGrid ? "mt-2.5 block w-full" : "flex items-start gap-2 px-3 py-2"}>
-                  {!isGrid && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-accent text-sm">{a.icon}</span>}
+                <span className="mt-2.5 block w-full">
                   <span className="min-w-0">
-                    <span className={isGrid ? "block min-h-10 text-sm leading-5 font-bold text-foreground" : "block text-sm font-bold text-card-foreground"}>{a.name}</span>
+                    <span className="block min-h-10 text-sm leading-5 font-bold text-foreground">{a.name}</span>
                     <span className="mt-0.5 block text-[11px] leading-4 font-medium text-muted-foreground" dir="ltr">{a.en}</span>
-                    {!isGrid && <span className="mt-0.5 block text-xs leading-snug text-muted-foreground line-clamp-2">{a.desc}</span>}
                   </span>
                 </span>
               </a>
-              </Button>
+              </Button> : <article className="flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm">
+                <div className="flex items-start gap-3 p-4">
+                  <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="launcher-icon size-16 shrink-0 object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-sm font-bold leading-6">{a.name}</h2>
+                    <p dir="ltr" className="mt-0.5 break-words text-start text-[11px] font-medium leading-4 text-muted-foreground">{a.en}</p>
+                    <p className="mt-1 text-[11px] leading-5 text-muted-foreground">{categories.find((item) => item.id === a.category)?.name}</p>
+                  </div>
+                </div>
+                <div className="border-y bg-muted">
+                  <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className="aspect-[16/10] w-full object-contain" />
+                </div>
+                <div className="flex flex-1 flex-col gap-4 p-4">
+                  <p className="text-xs leading-6 text-muted-foreground">{a.desc}</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"><Cloud aria-hidden="true" className="size-4" /> تطبيق سحابي</span>
+                    <Button asChild size="sm" className="h-10 gap-2 px-4">
+                      <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" className="size-4" /></a>
+                    </Button>
+                  </div>
+                </div>
+              </article>}
             </li>
           ))}
         </ul>
