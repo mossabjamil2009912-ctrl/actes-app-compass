@@ -62,22 +62,31 @@ function Index() {
             </Button>
           </div>
         </div>
-        <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
+        <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-3 sm:grid-cols-3" : "grid gap-4 sm:grid-cols-2"}>
           {visibleApps.map((a) => (
             <li key={a.url}>
-              {isGrid ? <Button asChild variant="ghost" className="group flex h-full w-full flex-col justify-start gap-0 whitespace-normal rounded-lg p-0 text-center hover:bg-transparent motion-safe:transition-transform motion-safe:active:scale-95">
-              <a href={a.url} aria-label={a.name}>
-                <span className="launcher-icon block aspect-square w-full max-w-36 bg-card sm:max-w-40">
+              {isGrid ? <article className="launcher-app flex h-full flex-col text-center">
+                <div className="launcher-app-header flex h-7 items-center justify-center gap-1 text-[10px] text-muted-foreground">
+                  <Cloud aria-hidden="true" className="size-3" /> تطبيق سحابي
+                </div>
+                <div className="flex flex-1 flex-col items-center p-3">
+                <Button asChild variant="ghost" className="group h-auto w-full whitespace-normal p-0 hover:bg-transparent">
+                <a href={a.url} aria-label={a.name}>
+                <span className="launcher-icon block aspect-square w-full max-w-28 bg-card sm:max-w-32">
                   <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="h-full w-full object-cover" />
                 </span>
-                <span className="mt-2.5 block w-full">
-                  <span className="min-w-0">
-                    <span className="block min-h-10 text-sm leading-5 font-bold text-foreground">{a.name}</span>
-                    <span className="mt-0.5 block text-[11px] leading-4 font-medium text-muted-foreground" dir="ltr">{a.en}</span>
-                  </span>
-                </span>
               </a>
-              </Button> : <article className="flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm">
+                </Button>
+                <h2 className="mt-3 min-h-10 w-full text-sm leading-5 font-bold text-foreground">{a.name}</h2>
+                <p className="mt-1 mb-3 min-h-8 w-full break-words text-[10px] leading-4 text-muted-foreground" dir="ltr">{a.en}</p>
+                <Button asChild variant="launch" size="sm" className="mt-auto h-10 w-full gap-1.5 px-2">
+                  <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></a>
+                </Button>
+                </div>
+              </article> : <article className="launcher-app flex h-full flex-col text-card-foreground">
+                <div className="launcher-app-header flex h-8 items-center gap-1.5 px-4 text-[11px] text-muted-foreground">
+                  <Cloud aria-hidden="true" className="size-3.5" /> تطبيق سحابي
+                </div>
                 <div className="flex items-start gap-3 p-4">
                   <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="launcher-icon size-16 shrink-0 object-cover" />
                   <div className="min-w-0 flex-1">
@@ -86,17 +95,16 @@ function Index() {
                     <p className="mt-1 text-[11px] leading-5 text-muted-foreground">{categories.find((item) => item.id === a.category)?.name}</p>
                   </div>
                 </div>
+                <div className="px-4 pb-4">
+                  <Button asChild variant="launch" className="h-11 w-full justify-between px-4">
+                    <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></a>
+                  </Button>
+                </div>
                 <div className="border-y bg-muted">
                   <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className="aspect-[16/10] w-full object-contain" />
                 </div>
                 <div className="flex flex-1 flex-col gap-4 p-4">
                   <p className="text-xs leading-6 text-muted-foreground">{a.desc}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"><Cloud aria-hidden="true" className="size-4" /> تطبيق سحابي</span>
-                    <Button asChild size="sm" className="h-10 gap-2 px-4">
-                      <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" className="size-4" /></a>
-                    </Button>
-                  </div>
                 </div>
               </article>}
             </li>

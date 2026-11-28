@@ -35,3 +35,4 @@ use the editor.
 - Keep screenshot focus metadata with each launcher entry and apply it only in icon mode; full cards retain the uncropped preview so both views serve their distinct purposes.
 - Store dedicated app icon asset URLs alongside screenshot URLs in the shared launcher entries; grid mode uses the artwork without screenshot zoom, while cards preserve real homepage previews.
 - Detailed app cards use separate semantic articles and launch links, not nested interactive wrappers; cloud labels describe delivery, never unverified live availability.
+- Both launcher views expose a separate launch-variant Button link within an app article so opening an app is visible without making the article interactive.

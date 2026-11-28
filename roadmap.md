@@ -1,4 +1,6 @@
 # Tasks
+- [x] Add visible, polished launch buttons to the default icon grid and app-like shells to both views.
+- [x] Verify both layouts, launch destinations, and existing filters on mobile and desktop.
 - [x] Style detailed cards as an app store with official icons, categories, cloud labels, screenshots, descriptions, and launch buttons.
 - [x] Verify card launches, shared search, and unchanged default icon view on mobile and desktop.
 - [x] Match all five icons to their interfaces and include the official ACTES logo.
