@@ -1,4 +1,6 @@
 # Tasks
+- [x] Add offline support for the published app with a guarded service worker, keeping previews free of it.
+- [x] Verify the worker registers on a built site, serves the launcher offline, and never registers in preview.
 - [x] Restore the plain app background and remove the multicolor gradient.
 - [x] Improve only the catalog icon background with elegant multiple colors, preserving the real catalog covers and logo.
 - [x] Keep the approved multicolor page background and verify the updated icon on mobile and desktop.
