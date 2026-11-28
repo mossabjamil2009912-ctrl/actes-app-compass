@@ -1,4 +1,6 @@
 # Tasks
+- [x] Remove cloud labels and compact both app layouts and launch buttons.
+- [x] Verify compact layouts and launch links on mobile and desktop.
 - [x] Add visible, polished launch buttons to the default icon grid and app-like shells to both views.
 - [x] Verify both layouts, launch destinations, and existing filters on mobile and desktop.
 - [x] Style detailed cards as an app store with official icons, categories, cloud labels, screenshots, descriptions, and launch buttons.

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Cloud, LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { apps, categories, filterApps, type Category } from "@/lib/launcher-apps";
@@ -62,49 +62,43 @@ function Index() {
             </Button>
           </div>
         </div>
-        <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-3 sm:grid-cols-3" : "grid gap-4 sm:grid-cols-2"}>
+        <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
           {visibleApps.map((a) => (
             <li key={a.url}>
               {isGrid ? <article className="launcher-app flex h-full flex-col text-center">
-                <div className="launcher-app-header flex h-7 items-center justify-center gap-1 text-[10px] text-muted-foreground">
-                  <Cloud aria-hidden="true" className="size-3" /> تطبيق سحابي
-                </div>
-                <div className="flex flex-1 flex-col items-center p-3">
+                <div className="flex flex-1 flex-col items-center p-2">
                 <Button asChild variant="ghost" className="group h-auto w-full whitespace-normal p-0 hover:bg-transparent">
                 <a href={a.url} aria-label={a.name}>
-                <span className="launcher-icon block aspect-square w-full max-w-28 bg-card sm:max-w-32">
+                <span className="launcher-icon block aspect-square w-full max-w-24 bg-card sm:max-w-28">
                   <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="h-full w-full object-cover" />
                 </span>
               </a>
                 </Button>
-                <h2 className="mt-3 min-h-10 w-full text-sm leading-5 font-bold text-foreground">{a.name}</h2>
-                <p className="mt-1 mb-3 min-h-8 w-full break-words text-[10px] leading-4 text-muted-foreground" dir="ltr">{a.en}</p>
-                <Button asChild variant="launch" size="sm" className="mt-auto h-10 w-full gap-1.5 px-2">
+                <h2 className="mt-2 min-h-10 w-full text-sm leading-5 font-bold text-foreground">{a.name}</h2>
+                <p className="mt-0.5 mb-2 min-h-8 w-full break-words text-[10px] leading-4 text-muted-foreground" dir="ltr">{a.en}</p>
+                <Button asChild variant="launch" size="sm" className="mt-auto h-8 w-auto min-w-0 gap-1 px-3 text-xs [&_svg]:size-3.5">
                   <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></a>
                 </Button>
                 </div>
               </article> : <article className="launcher-app flex h-full flex-col text-card-foreground">
-                <div className="launcher-app-header flex h-8 items-center gap-1.5 px-4 text-[11px] text-muted-foreground">
-                  <Cloud aria-hidden="true" className="size-3.5" /> تطبيق سحابي
-                </div>
-                <div className="flex items-start gap-3 p-4">
-                  <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="launcher-icon size-16 shrink-0 object-cover" />
+                <div className="flex items-start gap-2.5 p-3">
+                  <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="launcher-icon size-12 shrink-0 object-cover" />
                   <div className="min-w-0 flex-1">
                     <h2 className="text-sm font-bold leading-6">{a.name}</h2>
                     <p dir="ltr" className="mt-0.5 break-words text-start text-[11px] font-medium leading-4 text-muted-foreground">{a.en}</p>
                     <p className="mt-1 text-[11px] leading-5 text-muted-foreground">{categories.find((item) => item.id === a.category)?.name}</p>
                   </div>
                 </div>
-                <div className="px-4 pb-4">
-                  <Button asChild variant="launch" className="h-11 w-full justify-between px-4">
+                <div className="px-3 pb-3">
+                  <Button asChild variant="launch" size="sm" className="h-8 gap-1 px-3 text-xs [&_svg]:size-3.5">
                     <a href={a.url} aria-label={`فتح التطبيق: ${a.name}`}>فتح التطبيق <ArrowUpRight aria-hidden="true" /></a>
                   </Button>
                 </div>
                 <div className="border-y bg-muted">
                   <img src={a.img} alt={`الصفحة الرئيسية لـ ${a.name}`} width={960} height={600} loading="lazy" className="aspect-[16/10] w-full object-contain" />
                 </div>
-                <div className="flex flex-1 flex-col gap-4 p-4">
-                  <p className="text-xs leading-6 text-muted-foreground">{a.desc}</p>
+                <div className="flex flex-1 flex-col gap-3 p-3">
+                  <p className="text-xs leading-5 text-muted-foreground">{a.desc}</p>
                 </div>
               </article>}
             </li>
