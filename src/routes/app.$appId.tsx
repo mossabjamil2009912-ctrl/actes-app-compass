@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, RotateCw } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { getAppById } from "@/lib/launcher-apps";
 import logoAsset from "@/assets/actes-logo.png.asset.json";
@@ -44,8 +44,37 @@ function AppViewer() {
           </Button>
         </div>}
       </header>
-      {app ? <iframe key={`${appId}-${revision}`} src={app.url} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen /> :
+      {app ? (app.portrait ? <PortraitFrame key={`${appId}-${revision}`} appId={appId} url={app.url} title={app.name} /> :
+        <iframe key={`${appId}-${revision}`} src={app.url} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
         <div className="flex flex-1 items-center justify-center"><p>التطبيق غير موجود</p></div>}
     </main>
+  );
+}
+function PortraitFrame({ appId, url, title }: { appId: string; url: string; title: string }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const key = `actes-window-size-${appId}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? "null") as { w?: number; h?: number } | null;
+      if (saved?.w && saved.h) { box.style.width = `${saved.w}px`; box.style.height = `${saved.h}px`; }
+    } catch { /* ignore bad saved size */ }
+    let ready = false;
+    const observer = new ResizeObserver(() => {
+      if (!ready) { ready = true; return; }
+      localStorage.setItem(key, JSON.stringify({ w: Math.round(box.offsetWidth), h: Math.round(box.offsetHeight) }));
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [appId]);
+
+  return (
+    <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-muted p-3">
+      <div ref={boxRef} data-testid="portrait-window" className="flex max-h-full max-w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg" style={{ width: 430, height: "100%", minWidth: 280, minHeight: 360, resize: "both" }}>
+        <iframe src={url} title={title} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />
+        <div className="h-4 shrink-0 border-t bg-card" aria-hidden="true" />
+      </div>
+    </div>
   );
 }

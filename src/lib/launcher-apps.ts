@@ -9,7 +9,7 @@ export const apps = [
   { iconImg: catalogIcon.url, name: "الكتالوجات ودليل المنتجات", en: "ACTES Product Catalog", url: "https://catalog-project-compass.lovable.app" },
   { iconImg: officeIcon.url, name: "أدوات مكتب أكتس", en: "ACTES Office Tools", url: "https://spark-paper-docs.lovable.app" },
   { iconImg: portalIcon.url, name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app" },
-  { iconImg: connectIcon.url, name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app" },
+  { iconImg: connectIcon.url, name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app", portrait: true },
 ];
 
 export function getAppId(app: (typeof apps)[number]) {
