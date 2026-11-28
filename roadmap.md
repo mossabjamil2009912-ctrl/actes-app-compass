@@ -1,4 +1,7 @@
 # Tasks
+- [ ] Match all five icons to their interfaces and include the official ACTES logo.
+- [ ] Add a small WhatsApp logo to the customer conversations icon.
+- [ ] Verify updated icons and unchanged launcher controls on mobile and desktop.
 - [x] Create five coordinated app icons inspired by each app interface.
 - [x] Use the new icons in grid mode while preserving screenshots in cards.
 - [x] Verify icons and existing controls on mobile and desktop.
