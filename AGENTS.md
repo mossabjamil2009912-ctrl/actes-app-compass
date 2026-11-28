@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep launcher display mode in local React state, defaulting to the image grid; both modes share the same app entries so links and descriptions stay consistent.
-- Keep app entries, categories, and search normalization in one browser-safe launcher module; both views use its filtered results so search and destinations remain consistent.
+- Keep app entries and category labels in one browser-safe launcher module; both views read the same entries so search-free listings and destinations stay consistent.
+- Do not add search boxes or category filter strips to the launcher; the user asked for the full app list shown directly.
 - Serve the launcher wordmark through an asset pointer and derive the local favicon from the same source so branding stays consistent without storing full-size binaries in the repository.
 - Keep screenshot focus metadata with each launcher entry and apply it only in icon mode; full cards retain the uncropped preview so both views serve their distinct purposes.
 - Store dedicated app icon asset URLs alongside screenshot URLs in the shared launcher entries; grid mode uses the artwork without screenshot zoom, while cards preserve real homepage previews.

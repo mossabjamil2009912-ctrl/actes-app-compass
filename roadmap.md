@@ -1,4 +1,6 @@
 # Tasks
+- [x] Remove the search box and the category filter strip so the app list shows directly.
+- [x] Verify no search or filter controls remain and both views still list all five apps on mobile and desktop.
 - [x] Remove cloud labels and compact both app layouts and launch buttons.
 - [x] Verify compact layouts and launch links on mobile and desktop.
 - [x] Add visible, polished launch buttons to the default icon grid and app-like shells to both views.

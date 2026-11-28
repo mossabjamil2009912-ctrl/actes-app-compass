@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, PanelsTopLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { apps, categories, filterApps, type Category } from "@/lib/launcher-apps";
+import { apps, categories } from "@/lib/launcher-apps";
 import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -22,16 +21,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [view, setView] = useState<"grid" | "cards">("grid");
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<Category>("all");
   const isGrid = view === "grid";
-  const visibleApps = filterApps(query, category);
-  const hasFilters = query.trim().length > 0 || category !== "all";
-
-  function resetFilters() {
-    setQuery("");
-    setCategory("all");
-  }
 
   return (
     <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
@@ -41,18 +31,8 @@ function Index() {
           <h1 className="text-2xl font-bold text-foreground">تطبيقات أكتس</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">ACTES Apps — كل أدواتك في مكان واحد</p>
         </header>
-        <div className="mb-4 space-y-3">
-          <div className="relative">
-            <Search aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input aria-label="البحث عن تطبيق" placeholder="ابحث عن تطبيق أو خدمة…" value={query} onChange={(event) => setQuery(event.target.value)} className="h-11 bg-card pr-10 pl-11" />
-            {query && <Button variant="ghost" size="icon" aria-label="مسح البحث" title="مسح البحث" onClick={() => setQuery("")} className="absolute left-1 top-1/2 size-9 -translate-y-1/2"><X aria-hidden="true" /></Button>}
-          </div>
-          <div role="group" aria-label="تصنيف التطبيقات" className="flex flex-wrap gap-1.5">
-            {categories.map((item) => <Button key={item.id} size="sm" variant={category === item.id ? "default" : "ghost"} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className="h-9 px-2.5 text-xs">{item.name}</Button>)}
-          </div>
-        </div>
         <div className="mb-6 flex items-center justify-between border-b pb-3">
-          <span role="status" aria-live="polite" className="text-xs text-muted-foreground">{hasFilters ? `${visibleApps.length} من ${apps.length} تطبيقات` : `${apps.length} تطبيقات`}</span>
+          <span className="text-xs text-muted-foreground">{apps.length} تطبيقات</span>
           <div className="flex gap-1" role="group" aria-label="طريقة العرض">
             <Button size="sm" variant={isGrid ? "default" : "ghost"} aria-pressed={isGrid} onClick={() => setView("grid")}>
               <LayoutGrid aria-hidden="true" /> الأيقونات
@@ -63,7 +43,7 @@ function Index() {
           </div>
         </div>
         <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
-          {visibleApps.map((a) => (
+          {apps.map((a) => (
             <li key={a.url}>
               {isGrid ? <article className="launcher-app flex h-full flex-col text-center">
                 <div className="flex flex-1 flex-col items-center p-2">
@@ -104,11 +84,6 @@ function Index() {
             </li>
           ))}
         </ul>
-        {visibleApps.length === 0 && <div className="py-12 text-center">
-          <Search aria-hidden="true" className="mx-auto mb-3 size-8 text-muted-foreground" />
-          <p className="mb-4 text-sm text-muted-foreground">لا توجد تطبيقات مطابقة</p>
-          <Button variant="outline" onClick={resetFilters}>عرض جميع التطبيقات</Button>
-        </div>}
       </div>
     </main>
   );
