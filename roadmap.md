@@ -1,4 +1,7 @@
 # Tasks
+- [x] Focus each app screenshot on its logo or main interface without enlarging the icons.
+- [x] Add rounded phone-style icon edges, layered depth, and subtle press/hover feedback.
+- [x] Verify icons, view switching, and app destinations on mobile and desktop.
 - [x] Show app homepage images in a compact mobile icon grid by default.
 - [x] Add a switch to detailed cards without changing app destinations.
 - [x] Verify both views and app navigation on mobile and desktop.

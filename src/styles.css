@@ -93,6 +93,11 @@
   --border: oklch(0.89 0 0);
   --input: oklch(0.89 0 0);
   --ring: oklch(0.57 0.235 27);
+  --icon-highlight: oklch(1 0 0 / 65%);
+  --icon-edge: oklch(0.2 0 0 / 14%);
+  --icon-shadow: 0 2px 2px oklch(0.2 0 0 / 8%), 0 7px 12px -5px oklch(0.2 0 0 / 22%);
+  --icon-shadow-raised: 0 3px 3px oklch(0.2 0 0 / 8%), 0 12px 20px -7px oklch(0.2 0 0 / 28%);
+  --icon-sheen: linear-gradient(145deg, oklch(1 0 0 / 12%), oklch(1 0 0 / 0%) 45%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -129,6 +134,11 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.64 0.22 27);
+  --icon-highlight: oklch(1 0 0 / 28%);
+  --icon-edge: oklch(0.1 0 0 / 35%);
+  --icon-shadow: 0 2px 2px oklch(0 0 0 / 20%), 0 7px 12px -5px oklch(0 0 0 / 50%);
+  --icon-shadow-raised: 0 3px 3px oklch(0 0 0 / 25%), 0 12px 20px -7px oklch(0 0 0 / 60%);
+  --icon-sheen: linear-gradient(145deg, oklch(1 0 0 / 8%), oklch(1 0 0 / 0%) 45%);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -152,5 +162,42 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+.launcher-icon {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 23%;
+  box-shadow: var(--icon-shadow);
+}
+
+.launcher-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--icon-sheen);
+  box-shadow: inset 0 1px 1px var(--icon-highlight), inset 0 -2px 3px var(--icon-edge), inset 0 0 0 1px var(--icon-edge);
+}
+
+.launcher-icon-image {
+  transform: scale(var(--icon-zoom, 1.2));
+  transform-origin: var(--icon-origin, center);
+}
+
+.launcher-focus-connect { --icon-zoom: 1.28; --icon-origin: 50% 0%; }
+.launcher-focus-office { --icon-zoom: 1.18; --icon-origin: 50% 0%; }
+.launcher-focus-portal { --icon-zoom: 1.38; --icon-origin: 50% 45%; }
+.launcher-focus-catalog { --icon-zoom: 1.4; --icon-origin: 50% 0%; }
+.launcher-focus-desk { --icon-zoom: 1.5; --icon-origin: 50% 18%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .launcher-icon { transition: transform 220ms ease, box-shadow 220ms ease; }
+  .group:active .launcher-icon { transform: translateY(1px); }
+  @media (hover: hover) {
+    .group:hover .launcher-icon { transform: translateY(-3px); box-shadow: var(--icon-shadow-raised); }
   }
 }
