@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutGrid, PanelsTopLeft } from "lucide-react";
+import { LayoutGrid, PanelsTopLeft, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { apps, categories, filterApps, type Category } from "@/lib/launcher-apps";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,17 +19,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const apps = [
-  { icon: "🤝", name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app", img: "/app-sunwise-engineer-networku.webp", desc: "ربط العملاء بالمهندسين، تسجيل المهندسين واعتمادهم، واستقبال الطلبات وعروض الأسعار." },
-  { icon: "📄", name: "أدوات مكتب أكتس", en: "ACTES Office Tools", url: "https://spark-paper-docs.lovable.app", img: "/app-spark-paper-docs.webp", desc: "تعديل ودمج وترجمة ملفات PDF وExcel، وضغط الملفات والصور والفيديو." },
-  { icon: "☀️", name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app", img: "/app-swift-app-downloads-hub.webp", desc: "المنتجات والحلول، الدراسات الهندسية، المخططات الكهربائية، الجدوى الاقتصادية والتقارير." },
-  { icon: "📚", name: "الكتالوجات ودليل المنتجات", en: "ACTES Product Catalog", url: "https://catalog-project-compass.lovable.app", img: "/app-catalog-project-compass.webp", desc: "كتالوجات ومواصفات المنتجات مع مساعد ذكي بالصوت والنص." },
-  { icon: "💬", name: "إدارة محادثات العملاء", en: "ACTES Customer Desk", url: "https://conversation-compass-customer-trails.lovable.app", img: "/app-conversation-compass-customer-trails.webp", desc: "محادثات البوت وواتساب، الطلبات والدعم، عروض الأسعار، الأصناف وحساب المنظومات." },
-];
-
 function Index() {
   const [view, setView] = useState<"grid" | "cards">("grid");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<Category>("all");
   const isGrid = view === "grid";
+  const visibleApps = filterApps(query, category);
+  const hasFilters = query.trim().length > 0 || category !== "all";
+
+  function resetFilters() {
+    setQuery("");
+    setCategory("all");
+  }
 
   return (
     <main dir="rtl" className="min-h-screen bg-background px-3 py-6">
@@ -37,8 +40,18 @@ function Index() {
           <h1 className="text-2xl font-bold text-foreground">تطبيقات أكتس</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">ACTES Apps — كل أدواتك في مكان واحد</p>
         </header>
+        <div className="mb-4 space-y-3">
+          <div className="relative">
+            <Search aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input aria-label="البحث عن تطبيق" placeholder="ابحث عن تطبيق أو خدمة…" value={query} onChange={(event) => setQuery(event.target.value)} className="h-11 bg-card pr-10 pl-11" />
+            {query && <Button variant="ghost" size="icon" aria-label="مسح البحث" title="مسح البحث" onClick={() => setQuery("")} className="absolute left-1 top-1/2 size-9 -translate-y-1/2"><X aria-hidden="true" /></Button>}
+          </div>
+          <div role="group" aria-label="تصنيف التطبيقات" className="flex flex-wrap gap-1.5">
+            {categories.map((item) => <Button key={item.id} size="sm" variant={category === item.id ? "secondary" : "ghost"} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className="h-9 px-2.5 text-xs">{item.name}</Button>)}
+          </div>
+        </div>
         <div className="mb-6 flex items-center justify-between border-b pb-3">
-          <span className="text-xs text-muted-foreground">{apps.length} تطبيقات</span>
+          <span role="status" aria-live="polite" className="text-xs text-muted-foreground">{hasFilters ? `${visibleApps.length} من ${apps.length} تطبيقات` : `${apps.length} تطبيقات`}</span>
           <div className="flex gap-1" role="group" aria-label="طريقة العرض">
             <Button size="sm" variant={isGrid ? "secondary" : "ghost"} aria-pressed={isGrid} onClick={() => setView("grid")}>
               <LayoutGrid aria-hidden="true" /> الأيقونات
@@ -49,7 +62,7 @@ function Index() {
           </div>
         </div>
         <ul aria-label="تطبيقات أكتس" className={isGrid ? "grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
-          {apps.map((a) => (
+          {visibleApps.map((a) => (
             <li key={a.url}>
               <Button asChild variant="ghost" className={isGrid
                 ? "group flex h-full w-full flex-col justify-start gap-0 whitespace-normal rounded-lg p-0 text-center hover:bg-transparent motion-safe:transition-transform motion-safe:active:scale-95"
@@ -71,6 +84,11 @@ function Index() {
             </li>
           ))}
         </ul>
+        {visibleApps.length === 0 && <div className="py-12 text-center">
+          <Search aria-hidden="true" className="mx-auto mb-3 size-8 text-muted-foreground" />
+          <p className="mb-4 text-sm text-muted-foreground">لا توجد تطبيقات مطابقة</p>
+          <Button variant="outline" onClick={resetFilters}>عرض جميع التطبيقات</Button>
+        </div>}
       </div>
     </main>
   );

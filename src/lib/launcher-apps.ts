@@ -1,0 +1,31 @@
+export const categories = [
+  { id: "all", name: "الكل" },
+  { id: "customers", name: "العملاء والمبيعات" },
+  { id: "tools", name: "الأدوات والمستندات" },
+  { id: "engineering", name: "الهندسة والمنتجات" },
+] as const;
+
+export type Category = (typeof categories)[number]["id"];
+
+export const apps = [
+  { category: "customers", icon: "🤝", name: "بوابة المهندسين والعملاء", en: "ACTES Solar Connect", url: "https://sunwise-engineer-networku.lovable.app", img: "/app-sunwise-engineer-networku.webp", desc: "ربط العملاء بالمهندسين، تسجيل المهندسين واعتمادهم، واستقبال الطلبات وعروض الأسعار." },
+  { category: "tools", icon: "📄", name: "أدوات مكتب أكتس", en: "ACTES Office Tools", url: "https://spark-paper-docs.lovable.app", img: "/app-spark-paper-docs.webp", desc: "تعديل ودمج وترجمة ملفات PDF وExcel، وضغط الملفات والصور والفيديو." },
+  { category: "engineering", icon: "☀️", name: "شاشة أكتس", en: "ACTES Customer Portal", url: "https://swift-app-downloads-hub.lovable.app", img: "/app-swift-app-downloads-hub.webp", desc: "المنتجات والحلول، الدراسات الهندسية، المخططات الكهربائية، الجدوى الاقتصادية والتقارير." },
+  { category: "engineering", icon: "📚", name: "الكتالوجات ودليل المنتجات", en: "ACTES Product Catalog", url: "https://catalog-project-compass.lovable.app", img: "/app-catalog-project-compass.webp", desc: "كتالوجات ومواصفات المنتجات مع مساعد ذكي بالصوت والنص." },
+  { category: "customers", icon: "💬", name: "إدارة محادثات العملاء", en: "ACTES Customer Desk", url: "https://conversation-compass-customer-trails.lovable.app", img: "/app-conversation-compass-customer-trails.webp", desc: "محادثات البوت وواتساب، الطلبات والدعم، عروض الأسعار، الأصناف وحساب المنظومات." },
+];
+
+function normalizeSearch(value: string) {
+  return value.toLocaleLowerCase().normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").trim();
+}
+
+export function filterApps(query: string, category: Category) {
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+  return apps.filter((app) => {
+    if (category !== "all" && app.category !== category) return false;
+    const searchable = normalizeSearch(`${app.name} ${app.en} ${app.desc}`);
+    return terms.every((term) => searchable.includes(term));
+  });
+}
