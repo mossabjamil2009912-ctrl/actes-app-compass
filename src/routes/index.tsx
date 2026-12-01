@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { apps, getAppId } from "@/lib/launcher-apps";
+import { apps, getAppLaunchTarget } from "@/lib/launcher-apps";
 import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -36,18 +37,18 @@ function Index() {
               <article className="launcher-app flex h-full flex-col text-center">
                 <div className="flex flex-1 items-center gap-3 p-2 lg:flex-col lg:gap-0 lg:p-4">
                   <Button asChild variant="ghost" className="group h-auto w-16 shrink-0 whitespace-normal p-0 hover:bg-transparent lg:w-full">
-                    <Link to="/app/$appId" params={{ appId: getAppId(a) }} aria-label={a.name}>
+                    <AppLaunchLink app={a} label={a.name}>
                       <span className="launcher-icon block aspect-square w-full bg-card lg:max-w-32">
                         <img src={a.iconImg} alt={`أيقونة ${a.name}`} width={512} height={512} loading="lazy" className="h-full w-full object-cover" />
                       </span>
-                    </Link>
+                    </AppLaunchLink>
                   </Button>
                   <div className="min-w-0 flex-1 text-right lg:w-full lg:flex-none lg:text-center">
                     <h2 className="text-sm leading-5 font-bold text-foreground lg:mt-3 lg:min-h-10 lg:text-base lg:leading-6">{a.name}</h2>
                     <p className="mt-1 break-words text-[10px] leading-4 text-muted-foreground lg:mt-0 lg:mb-2 lg:min-h-3.5 lg:text-xs" dir="ltr">{a.en}</p>
                   </div>
                   <Button asChild variant="launch" size="sm" className="h-9 shrink-0 gap-1 px-2.5 text-xs [&_svg]:size-3.5 lg:mt-auto lg:h-8 lg:px-3">
-                    <Link to="/app/$appId" params={{ appId: getAppId(a) }} aria-label={`فتح التطبيق: ${a.name}`}><span className="lg:hidden">فتح</span><span className="hidden lg:inline">فتح التطبيق</span> <ArrowUpRight aria-hidden="true" /></Link>
+                    <AppLaunchLink app={a} label={`فتح التطبيق: ${a.name}`}><span className="lg:hidden">فتح</span><span className="hidden lg:inline">فتح التطبيق</span> <ArrowUpRight aria-hidden="true" /></AppLaunchLink>
                   </Button>
                 </div>
               </article>
@@ -57,4 +58,12 @@ function Index() {
       </div>
     </main>
   );
+}
+
+function AppLaunchLink({ app, label, children, ...props }: { app: (typeof apps)[number]; label: string; children: ReactNode }) {
+  const destination = getAppLaunchTarget(app);
+  if (destination.external) {
+    return <a {...props} href={destination.href} target={destination.target} rel={destination.rel} aria-label={label}>{children}</a>;
+  }
+  return <Link {...props} to="/app/$appId" params={{ appId: destination.appId }} aria-label={label}>{children}</Link>;
 }
