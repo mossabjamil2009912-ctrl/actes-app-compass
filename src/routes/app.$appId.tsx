@@ -20,7 +20,7 @@ export const Route = createFileRoute("/app/$appId")({
   component: AppViewer,
 });
 
-const FRAME_ALLOW = "clipboard-read; clipboard-write; geolocation; fullscreen";
+const FRAME_ALLOW = "clipboard-read; clipboard-write; geolocation; fullscreen; storage-access; web-share";
 const floatingButton = "flex size-10 items-center justify-center rounded-full bg-primary/85 text-primary-foreground shadow-lg backdrop-blur-sm transition active:scale-95 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function AppViewer() {
