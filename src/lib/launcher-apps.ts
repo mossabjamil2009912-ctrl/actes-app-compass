@@ -28,7 +28,8 @@ export function getAppLaunchTarget(app: (typeof apps)[number]) {
 
 export function getFreshAppUrl(url: string, stamp: number) {
   const fresh = new URL(url);
-  fresh.searchParams.set("v", String(stamp));
+  fresh.searchParams.delete("v");
+  fresh.searchParams.set("t", String(stamp));
   fresh.searchParams.set("sw", "off");
   return fresh.toString();
 }

@@ -47,13 +47,13 @@ function AppViewer() {
           </Button>
         </div>}
       </header>
-      {app ? (!src ? <div className="flex-1" /> : app.portrait ? <PortraitFrame key={src} appId={appId} url={src} title={app.name} /> :
-        <iframe key={src} src={src} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
+      {app ? (!src ? <div className="flex-1" /> : app.portrait ? <PortraitFrame key={stamp} frameKey={stamp} appId={appId} url={src} title={app.name} /> :
+        <iframe key={stamp} src={src} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
         <div className="flex flex-1 items-center justify-center"><p>التطبيق غير موجود</p></div>}
     </main>
   );
 }
-function PortraitFrame({ appId, url, title }: { appId: string; url: string; title: string }) {
+function PortraitFrame({ frameKey, appId, url, title }: { frameKey: number | null; appId: string; url: string; title: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = boxRef.current;
@@ -75,7 +75,7 @@ function PortraitFrame({ appId, url, title }: { appId: string; url: string; titl
   return (
     <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-muted p-3">
       <div ref={boxRef} data-testid="portrait-window" className="flex max-h-full max-w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg" style={{ width: 430, height: "100%", minWidth: 280, minHeight: 360, resize: "both" }}>
-        <iframe src={url} title={title} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />
+        <iframe key={frameKey} src={url} title={title} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />
         <div className="h-4 shrink-0 border-t bg-card" aria-hidden="true" />
       </div>
     </div>
