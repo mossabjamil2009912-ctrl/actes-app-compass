@@ -39,3 +39,5 @@
 - [x] Verify no toggle or cards markup remains and all five apps still launch on mobile and desktop.
 - [x] Fit the launcher layout to laptop screens (wider grid, larger icons).
 - [x] Add a small back button in the Windows app to return to the launcher from any opened app.
+- [x] Confirm the customer conversations destination matches the user-supplied URL.
+- [x] Verify the published site serves the current vertical mobile layout, launches, back, and the Android link file.
