@@ -3,7 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
-import { apps, getAppById, getAppId, getAppLaunchTarget } from "@/lib/launcher-apps";
+import { apps, getAppById, getAppId, getAppLaunchTarget, getFreshAppUrl } from "@/lib/launcher-apps";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -12,6 +12,16 @@ describe("App routing", () => {
     expect(apps).toHaveLength(5);
     for (const app of apps) {
       expect(getAppLaunchTarget(app)).toEqual({ external: false, appId: getAppId(app) });
+    }
+  });
+
+  it("stamps every viewer URL with a fresh time and sw=off", () => {
+    for (const app of apps) {
+      const url = new URL(getFreshAppUrl(app.url, 111));
+      expect(url.origin).toBe(new URL(app.url).origin);
+      expect(url.searchParams.get("v")).toBe("111");
+      expect(url.searchParams.get("sw")).toBe("off");
+      expect(getFreshAppUrl(app.url, 222)).not.toBe(url.toString());
     }
   });
 

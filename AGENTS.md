@@ -41,3 +41,4 @@ use the editor.
 - All launcher apps, Customer Desk included, open in `/app/$appId` with the persistent toolbar; `openExternal` stays supported but unused. Use the shared launch-target helper for icon and launch-button links; why: the user wants no Android browser bar.
 - Apps flagged `portrait` in launcher-apps open in a user-resizable portrait frame whose size persists in localStorage per app; why: portal is phone-shaped and users want their chosen size kept.
 - Serve Android Digital Asset Links as static JSON at public/.well-known/assetlinks.json; why: Android must verify the published origin without authentication or a page redirect.
+- Viewer iframe URLs get `?v=<open time>&sw=off` set on the client at each open and refresh via `getFreshAppUrl`; why: the user wants every app loaded fresh, skipping old caches.

@@ -25,3 +25,10 @@ export function getAppLaunchTarget(app: (typeof apps)[number]) {
     ? { external: true as const, href: app.url, target: "_blank" as const, rel: "noopener noreferrer" }
     : { external: false as const, appId: getAppId(app) };
 }
+
+export function getFreshAppUrl(url: string, stamp: number) {
+  const fresh = new URL(url);
+  fresh.searchParams.set("v", String(stamp));
+  fresh.searchParams.set("sw", "off");
+  return fresh.toString();
+}

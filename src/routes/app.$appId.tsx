@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { getAppById } from "@/lib/launcher-apps";
+import { getAppById, getFreshAppUrl } from "@/lib/launcher-apps";
 import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/app/$appId")({
@@ -26,6 +26,9 @@ function AppViewer() {
   const { appId } = Route.useParams();
   const app = getAppById(appId);
   const [revision, setRevision] = useState(0);
+  const [stamp, setStamp] = useState<number | null>(null);
+  useEffect(() => { setStamp(Date.now()); }, [appId, revision]);
+  const src = app && stamp !== null ? getFreshAppUrl(app.url, stamp) : null;
 
   return (
     <main dir="rtl" className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
@@ -40,12 +43,12 @@ function AppViewer() {
             <RotateCw aria-hidden="true" />
           </Button>
           <Button asChild variant="ghost" size="icon" className="size-8">
-            <a href={app.url} target="_blank" rel="noopener noreferrer" title="فتح في نافذة مستقلة" aria-label="فتح في نافذة مستقلة"><ExternalLink aria-hidden="true" /></a>
+            <a href={src ?? app.url} target="_blank" rel="noopener noreferrer" title="فتح في نافذة مستقلة" aria-label="فتح في نافذة مستقلة"><ExternalLink aria-hidden="true" /></a>
           </Button>
         </div>}
       </header>
-      {app ? (app.portrait ? <PortraitFrame key={`${appId}-${revision}`} appId={appId} url={app.url} title={app.name} /> :
-        <iframe key={`${appId}-${revision}`} src={app.url} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
+      {app ? (!src ? <div className="flex-1" /> : app.portrait ? <PortraitFrame key={src} appId={appId} url={src} title={app.name} /> :
+        <iframe key={src} src={src} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
         <div className="flex flex-1 items-center justify-center"><p>التطبيق غير موجود</p></div>}
     </main>
   );
