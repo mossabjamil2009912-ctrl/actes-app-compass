@@ -19,7 +19,7 @@ describe("App routing", () => {
     for (const app of apps) {
       const url = new URL(getFreshAppUrl(app.url, 111));
       expect(url.origin).toBe(new URL(app.url).origin);
-      expect(url.searchParams.get("t")).toBe("111");
+      expect(url.searchParams.get("v")).toBe("111");
       expect(url.searchParams.get("sw")).toBe("off");
       expect(getFreshAppUrl(app.url, 222)).not.toBe(url.toString());
     }

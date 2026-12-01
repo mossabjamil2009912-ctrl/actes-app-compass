@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink, RotateCw } from "lucide-react";
+import { ArrowRight, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { getAppById, getFreshAppUrl } from "@/lib/launcher-apps";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
 
 export const Route = createFileRoute("/app/$appId")({
   head: ({ params }) => {
@@ -22,38 +20,39 @@ export const Route = createFileRoute("/app/$appId")({
   component: AppViewer,
 });
 
+const FRAME_ALLOW = "clipboard-read; clipboard-write; geolocation; fullscreen";
+const floatingButton = "flex size-10 items-center justify-center rounded-full bg-primary/85 text-primary-foreground shadow-lg backdrop-blur-sm transition active:scale-95 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
 function AppViewer() {
   const { appId } = Route.useParams();
   const app = getAppById(appId);
-  const [revision, setRevision] = useState(0);
-  const [stamp, setStamp] = useState<number | null>(null);
-  useEffect(() => { setStamp(Date.now()); }, [appId, revision]);
-  const src = app && stamp !== null ? getFreshAppUrl(app.url, stamp) : null;
+  // Set on the client only, so server and browser render the same markup.
+  const [refreshKey, setRefreshKey] = useState<number | null>(null);
+  useEffect(() => { setRefreshKey(Date.now()); }, [appId]);
+  const src = app && refreshKey !== null ? getFreshAppUrl(app.url, refreshKey) : null;
 
   return (
-    <main dir="rtl" className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
-      <header className="flex shrink-0 items-center gap-2 border-b bg-card px-3 py-2 sm:gap-3 sm:px-5">
-        <Button asChild variant="launch" size="sm" className="h-8 shrink-0 gap-1 px-3 text-xs">
-          <Link to="/" aria-label="رجوع إلى تطبيقات أكتس"><ArrowRight aria-hidden="true" />رجوع</Link>
-        </Button>
-        <img src={logoAsset.url} alt="أكتس" width={507} height={221} className="hidden h-auto w-16 shrink-0 sm:block" />
-        <h1 className="min-w-0 flex-1 text-sm font-bold leading-5">{app?.name ?? "التطبيق غير موجود"}</h1>
-        {app && <div className="flex shrink-0 gap-1">
-          <Button variant="ghost" size="icon" className="size-8" title="تحديث التطبيق" aria-label="تحديث التطبيق" onClick={() => setRevision((value) => value + 1)}>
-            <RotateCw aria-hidden="true" />
-          </Button>
-          <Button asChild variant="ghost" size="icon" className="size-8">
-            <a href={src ?? app.url} target="_blank" rel="noopener noreferrer" title="فتح في نافذة مستقلة" aria-label="فتح في نافذة مستقلة"><ExternalLink aria-hidden="true" /></a>
-          </Button>
-        </div>}
-      </header>
-      {app ? (!src ? <div className="flex-1" /> : app.portrait ? <PortraitFrame key={stamp} frameKey={stamp} appId={appId} url={src} title={app.name} /> :
-        <iframe key={stamp} src={src} title={app.name} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />) :
-        <div className="flex flex-1 items-center justify-center"><p>التطبيق غير موجود</p></div>}
+    <main dir="rtl" className="relative h-dvh w-full overflow-hidden bg-background text-foreground">
+      <h1 className="sr-only">{app?.name ?? "التطبيق غير موجود"}</h1>
+      {app ? (src && refreshKey !== null && (app.portrait
+        ? <PortraitFrame key={refreshKey} appId={appId} url={src} title={app.name} />
+        : <iframe key={refreshKey} src={src} title={app.name} className="block h-full w-full border-0" allow={FRAME_ALLOW} allowFullScreen />))
+        : <div className="flex h-full items-center justify-center"><p>التطبيق غير موجود</p></div>}
+      <div className="pointer-events-none fixed bottom-4 right-3 z-50 flex flex-col gap-2">
+        <Link to="/" aria-label="رجوع إلى تطبيقات أكتس" title="رجوع" className={`pointer-events-auto ${floatingButton}`}>
+          <ArrowRight className="size-5" aria-hidden="true" />
+        </Link>
+        {app && (
+          <button type="button" aria-label="تحديث التطبيق" title="تحديث" className={`pointer-events-auto ${floatingButton}`} onClick={() => setRefreshKey(Date.now())}>
+            <RotateCw className="size-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
     </main>
   );
 }
-function PortraitFrame({ frameKey, appId, url, title }: { frameKey: number | null; appId: string; url: string; title: string }) {
+
+function PortraitFrame({ appId, url, title }: { appId: string; url: string; title: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = boxRef.current;
@@ -73,10 +72,10 @@ function PortraitFrame({ frameKey, appId, url, title }: { frameKey: number | nul
   }, [appId]);
 
   return (
-    <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-muted p-3">
-      <div ref={boxRef} data-testid="portrait-window" className="flex max-h-full max-w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg" style={{ width: 430, height: "100%", minWidth: 280, minHeight: 360, resize: "both" }}>
-        <iframe key={frameKey} src={url} title={title} className="min-h-0 w-full flex-1 border-0 bg-background" allow="clipboard-read; clipboard-write; fullscreen" allowFullScreen />
-        <div className="h-4 shrink-0 border-t bg-card" aria-hidden="true" />
+    <div className="flex h-full w-full items-center justify-center overflow-auto bg-muted">
+      <div ref={boxRef} data-testid="portrait-window" className="flex max-h-full max-w-full flex-col overflow-hidden bg-card shadow-lg" style={{ width: 430, height: "100%", minWidth: 280, minHeight: 360, resize: "both" }}>
+        <iframe src={url} title={title} className="min-h-0 w-full flex-1 border-0 bg-background" allow={FRAME_ALLOW} allowFullScreen />
+        <div className="h-3 shrink-0 border-t bg-card" aria-hidden="true" />
       </div>
     </div>
   );
